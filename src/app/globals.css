@@ -1,26 +1,35 @@
+/* Import fonts FIRST - before anything else */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+/* Then import Tailwind */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Then add plugins */
+@plugin "daisyui";
+
+/* Then add theme configuration */
+@theme {
+  /* Colors */
+  --color-primary: #6C63FF;
+  --color-secondary: #A69CFF;
+  --color-accent: #FFCA85;
+  --color-bg: #F9F8FF;
+  --color-surface: #FFFFFF;
+  --color-text: #2E2E2E;
+  --color-text-muted: #686868;
+
+  /* Font families */
+  --font-heading: 'Playfair Display', serif;
+  --font-subheading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Border radius */
+  --radius-default: 8px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base styles - AFTER @theme */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
 }
